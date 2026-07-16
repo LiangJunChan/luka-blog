@@ -239,7 +239,7 @@ cat <<EOF
 ${GREEN}Docker 环境已启动${NC}
 
 访问:
-  ${BLUE}博客:${NC} http://localhost:8082
+  ${BLUE}博客:${NC} http://localhost:8082 (内部, 宿主机 Nginx 反代 luka.aiguyu.top)
 
 常用命令:
   查看日志:       $COMPOSE logs -f

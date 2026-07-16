@@ -1,5 +1,4 @@
-# docker-compose.yml — Luka Blog 单容器部署
-# 用法: docker compose up -d
+# docker-compose.yml — Luka Blog (端口仅绑定 127.0.0.1, 由宿主机 Nginx 反代)
 version: "3.8"
 
 services:
@@ -9,7 +8,7 @@ services:
       dockerfile: Dockerfile
     container_name: luka-blog
     ports:
-      - "8082:80"
+      - "127.0.0.1:8082:80"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
