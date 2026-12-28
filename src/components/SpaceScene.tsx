@@ -1,8 +1,10 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { translations, type Lang } from '@/lib/i18n'
 
-export default function SpaceScene({ paused, active }: { paused: boolean; active: number }) {
+export default function SpaceScene({ paused, active, lang }: { paused: boolean; active: number; lang: Lang }) {
+  const t = translations[lang]
   const host = useRef<HTMLDivElement>(null)
   const controller = useRef<{ setPaused: (value: boolean) => void; dispose: () => void } | null>(null)
   const pausedRef = useRef(paused)
@@ -44,9 +46,9 @@ export default function SpaceScene({ paused, active }: { paused: boolean; active
       <div className="space-shade" />
     </div>
     <div className="orbit-labels">
-      <a data-orbit-label href="https://github.com/LiangJunChan/ai-short-video-script" target="_blank" rel="noopener noreferrer">AI 短视频脚本平台 ↗</a>
-      <a data-orbit-label href="#about">技术栈 ↓</a>
-      <a data-orbit-label href="#about">探索方向 ↓</a>
+      <a data-orbit-label href="https://github.com/LiangJunChan/ai-short-video-script" target="_blank" rel="noopener noreferrer">{t.orbitPlatform}</a>
+      <a data-orbit-label href="#about">{t.orbitStack}</a>
+      <a data-orbit-label href="#about">{t.orbitFocus}</a>
     </div>
     </>
   )
