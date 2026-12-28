@@ -34,6 +34,9 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# workbuddy local data
+.workbuddy/
+
 # ide
 .vscode/
 .idea/
