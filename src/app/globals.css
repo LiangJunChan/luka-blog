@@ -46,7 +46,6 @@ button.primary { background: #daeaff; color: #071426; font-weight: 700; }
 .project-card h3 { margin-top: 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { padding: 5px 12px; border: 1px solid #8cbaff40; border-radius: 20px; font-size: 12px; color: #afcfff; }
-.qr { margin-top: 20px; }
 footer { margin-top: 35px; color: #94a4bb; font-size: 13px; }
 .page-nav { position: fixed; right: 18px; top: 50%; z-index: 8; display: flex; flex-direction: column; gap: 9px; }
 .page-nav button { padding: 0; width: 10px; height: 10px; border: 0; border-radius: 50%; background: #75849b; }
@@ -116,3 +115,120 @@ footer { margin-top: 35px; color: #94a4bb; font-size: 13px; }
 }
 .orbit-labels a:hover, .orbit-labels a:focus-visible { border-color: #b6e2ff; background: #163052; }
 @media(max-width:760px) { .orbit-labels { display: none; } }
+
+/* 04 / Jump Gate — WeChat signal beacon & hologram */
+@property --qr-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.qr-dock { position: relative; display: inline-flex; }
+.qr-trigger {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 11px 18px; border-radius: 30px;
+  background: linear-gradient(135deg, #12294bdd, #0a172dec);
+  border: 1px solid #8bc6ff77; color: #e9f4ff; font-size: 14px;
+  box-shadow: 0 0 0 1px #8bc6ff14 inset, 0 6px 24px #0006;
+  transition: border-color .3s, box-shadow .3s, transform .3s, background .3s;
+}
+.qr-trigger:hover, .qr-trigger.is-active, .qr-trigger:focus-visible {
+  border-color: #b6dfff;
+  background: linear-gradient(135deg, #1b3b68ee, #0d1e39f2);
+  box-shadow: 0 0 28px #6cb4ff55, 0 0 0 1px #b6dfff33 inset, 0 10px 30px #0008;
+  transform: translateY(-1px);
+}
+.qr-glyph { width: 17px; height: 17px; color: #9fd0ff; transition: transform .45s, color .3s; }
+.qr-trigger.is-active .qr-glyph { color: #d8f0ff; transform: rotate(-6deg) scale(1.08); }
+.qr-beacon {
+  width: 7px; height: 7px; border-radius: 50%; background: #7fe3ff;
+  box-shadow: 0 0 10px #7fe3ff; animation: beacon-pulse 2.2s ease-in-out infinite;
+}
+@keyframes beacon-pulse {
+  0%, 100% { opacity: .55; box-shadow: 0 0 6px #7fe3ff; }
+  50% { opacity: 1; box-shadow: 0 0 14px #7fe3ff, 0 0 26px #59b9ff80; }
+}
+.qr-hologram {
+  position: absolute; z-index: 20;
+  left: calc(100% + 28px); top: 50%;
+  width: 258px; padding: 16px 18px 14px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #102344f2 0%, #071124f7 100%);
+  box-shadow: 0 24px 60px #0009, 0 0 46px #4c9aff33, 0 0 0 1px #8bc6ff33 inset;
+  backdrop-filter: blur(22px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-50%) translateX(-8px) scale(.94);
+  transform-origin: left center;
+  transition: opacity .28s ease, transform .42s cubic-bezier(.16, 1, .3, 1), visibility .28s;
+}
+.qr-hologram.is-open {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+/* Invisible bridge keeps hover alive while the cursor crosses the gap */
+.qr-hologram::before { content: ''; position: absolute; top: -20px; bottom: -20px; left: -30px; right: 0; z-index: -1; }
+/* Rotating light sweep along the holographic border */
+.qr-hologram::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--qr-angle, 0deg), transparent 0deg, transparent 250deg, #8bd2ff 310deg, #dff2ff 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; opacity: .9;
+  animation: qr-sweep 5s linear infinite;
+}
+@keyframes qr-sweep { to { --qr-angle: 360deg; } }
+.qr-hud-corners i {
+  position: absolute; width: 12px; height: 12px;
+  border-color: #9bd2ff; border-style: solid; opacity: .85; pointer-events: none;
+}
+.qr-hud-corners i:nth-child(1) { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.qr-hud-corners i:nth-child(2) { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.qr-hud-corners i:nth-child(3) { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.qr-hud-corners i:nth-child(4) { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+.qr-signal-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  font: 10px/1 monospace; letter-spacing: 1.6px; color: #8fc2ff; margin-bottom: 14px;
+}
+.qr-live { display: inline-flex; align-items: center; gap: 7px; }
+.qr-live i {
+  width: 6px; height: 6px; border-radius: 50%; background: #6cf0c2;
+  box-shadow: 0 0 9px #6cf0c2; animation: beacon-pulse 2s ease-in-out infinite;
+}
+.qr-online { color: #6cf0c2; opacity: .85; }
+.qr-core { position: relative; width: 192px; height: 192px; margin: 0 auto 14px; display: grid; place-items: center; }
+.qr-aura {
+  position: absolute; inset: -18px; border-radius: 50%; filter: blur(6px);
+  background: radial-gradient(circle, #4da3ff44 0%, #4da3ff14 48%, transparent 72%);
+}
+.qr-orbit {
+  position: absolute; inset: -6px; border-radius: 50%;
+  border: 1px dashed #8bc6ff70; animation: qr-orbit-spin 24s linear infinite;
+}
+.qr-orbit::before, .qr-orbit::after {
+  content: ''; position: absolute; border-radius: 50%;
+  background: #bfe4ff; box-shadow: 0 0 12px #7cc4ff;
+}
+.qr-orbit::before { top: -3px; left: 50%; width: 6px; height: 6px; }
+.qr-orbit::after { bottom: 14%; right: 4%; width: 4px; height: 4px; background: #7fe3ff; }
+@keyframes qr-orbit-spin { to { transform: rotate(360deg); } }
+.qr-plate {
+  position: relative; z-index: 1; padding: 9px; background: #fff; border-radius: 12px;
+  box-shadow: 0 0 36px #6abaff66, 0 12px 28px #0008;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1), box-shadow .35s;
+}
+.qr-plate img { display: block; width: 160px; height: 160px; border-radius: 4px; }
+.qr-hologram:hover .qr-plate { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 52px #7cc4ff88, 0 16px 32px #0009; }
+.qr-meta { text-align: center; display: flex; flex-direction: column; gap: 5px; }
+.qr-meta strong { font-size: 15px; letter-spacing: .06em; color: #f2f8ff; }
+.qr-meta span { font-size: 12px; color: #9db6d6; }
+.qr-foot {
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid #ffffff18;
+  text-align: center; font: 10px/1 monospace; letter-spacing: 2px; color: #7799c4;
+}
+@media(max-width:820px) {
+  .qr-hologram {
+    position: fixed; left: 50%; top: 50%; bottom: auto;
+    max-width: calc(100vw - 32px);
+    transform: translate(-50%, -46%) scale(.94); transform-origin: center;
+  }
+  .qr-hologram.is-open { transform: translate(-50%, -50%) scale(1); }
+  .qr-hologram::before { display: none; }
+}
+@media(max-width:760px) {
+  .qr-trigger { padding: 10px 15px; font-size: 13px; }
+}

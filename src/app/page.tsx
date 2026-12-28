@@ -10,10 +10,13 @@ const names = ['首页', '关于', '作品', '联系']
 export default function Home() {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [qrOpen, setQrOpen] = useState(false)
+  const [qrPinned, setQrPinned] = useState(false)
+  const [qrHover, setQrHover] = useState(false)
+  const qrDock = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
   const current = useRef(0)
   const lock = useRef(0)
+  const qrVisible = qrPinned || qrHover
 
   function go(index: number) {
     const next = Math.max(0, Math.min(chapters.length - 1, index))
@@ -67,6 +70,23 @@ export default function Home() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!qrPinned) return
+    const close = (event: Event) => {
+      if (event.type === 'keydown') {
+        if ((event as KeyboardEvent).key === 'Escape') setQrPinned(false)
+        return
+      }
+      if (!qrDock.current?.contains(event.target as Node)) setQrPinned(false)
+    }
+    window.addEventListener('pointerdown', close)
+    window.addEventListener('keydown', close)
+    return () => {
+      window.removeEventListener('pointerdown', close)
+      window.removeEventListener('keydown', close)
+    }
+  }, [qrPinned])
+
   return (
     <main className={ready && paused ? 'motion-paused' : ''}>
       <SpaceScene paused={paused} active={active} />
@@ -112,9 +132,59 @@ export default function Home() {
         <div className="actions">
           <a className="button" href="https://github.com/LiangJunChan" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a className="button" href="https://twitter.com/lukaliangjun" target="_blank" rel="noopener noreferrer">Twitter / X ↗</a>
-          <button onClick={() => setQrOpen(!qrOpen)} aria-expanded={qrOpen}>微信公众号</button>
+          <div
+            className="qr-dock"
+            ref={qrDock}
+            onMouseEnter={() => setQrHover(true)}
+            onMouseLeave={() => setQrHover(false)}
+          >
+            <button
+              type="button"
+              className={`qr-trigger${qrVisible ? ' is-active' : ''}`}
+              onClick={() => setQrPinned(v => !v)}
+              onFocus={() => setQrHover(true)}
+              onBlur={() => setQrHover(false)}
+              aria-expanded={qrVisible}
+              aria-haspopup="dialog"
+              aria-controls="wechat-signal"
+            >
+              <svg className="qr-glyph" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M2 7V3.5A1.5 1.5 0 0 1 3.5 2H7M13 2h3.5A1.5 1.5 0 0 1 18 3.5V7M18 13v3.5a1.5 1.5 0 0 1-1.5 1.5H13M7 18H3.5A1.5 1.5 0 0 1 2 16.5V13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <rect x="5.5" y="5.5" width="3.5" height="3.5" rx=".6" fill="currentColor" />
+                <rect x="11" y="5.5" width="3.5" height="3.5" rx=".6" fill="currentColor" />
+                <rect x="5.5" y="11" width="3.5" height="3.5" rx=".6" fill="currentColor" />
+                <path d="M11 11h1.5v1.5H11zM14 14h1.5v1.5H14zM11 14.5h1.5M14.5 11v1.5" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+              </svg>
+              <span>微信公众号</span>
+              <i className="qr-beacon" aria-hidden="true" />
+            </button>
+            <div
+              id="wechat-signal"
+              className={`qr-hologram${qrVisible ? ' is-open' : ''}`}
+              role="dialog"
+              aria-label="微信公众号二维码"
+              aria-hidden={!qrVisible}
+            >
+              <div className="qr-hud-corners" aria-hidden="true"><i /><i /><i /><i /></div>
+              <div className="qr-signal-bar">
+                <span className="qr-live"><i /> SIGNAL // WECHAT</span>
+                <span className="qr-online">ONLINE</span>
+              </div>
+              <div className="qr-core">
+                <div className="qr-aura" aria-hidden="true" />
+                <div className="qr-orbit" aria-hidden="true" />
+                <div className="qr-plate">
+                  <Image src="/wechat-qrcode.jpg" width={160} height={160} alt="微信公众号「良菌写字的地方」二维码" />
+                </div>
+              </div>
+              <div className="qr-meta">
+                <strong>良菌写字的地方</strong>
+                <span>微信扫一扫 · 订阅更新</span>
+              </div>
+              <div className="qr-foot">CHANNEL 04 · JUMP GATE</div>
+            </div>
+          </div>
         </div>
-        {qrOpen && <div className="qr"><Image src="/wechat-qrcode.jpg" width={160} height={160} alt="微信公众号二维码" /><p>良菌写字的地方</p></div>}
         <footer>© 2026 Luka Liang Jun CHEN</footer>
       </section>
       <div className="flight-hud"><span>0{active + 1} / {['GARGANTUA', 'STAR ROUTE', 'STELLAR SYSTEM', 'JUMP GATE'][active]}</span><button onClick={() => setPaused(!paused)}>{paused ? '▷ 开启动效' : 'Ⅱ 暂停动效'}</button></div>
