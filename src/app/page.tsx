@@ -140,11 +140,18 @@ export default function Home() {
       <section className="chapter content-chapter" id="work">
         <div className="eyebrow">{t.workEyebrow}</div><h2>{t.workTitle}</h2>
         <p className="chapter-intro">{t.workIntro}</p>
-        <a className="project-card" href="https://github.com/LiangJunChan/ai-short-video-script" target="_blank" rel="noopener noreferrer">
-          <div className="eyebrow">{t.featuredEyebrow}</div><h3>{t.featuredTitle}</h3>
-          <p>{t.featuredDesc}</p>
-          <div className="tags">{['React 19', 'TypeScript', 'FFmpeg', 'Docker', 'Java'].map(tag => <span key={tag}>{tag}</span>)}</div>
-        </a>
+        <div className="project-grid">
+          <a className="project-card" href="https://github.com/LiangJunChan/ai-short-video-script" target="_blank" rel="noopener noreferrer">
+            <div className="eyebrow">{t.featuredEyebrow}</div><h3>{t.featuredTitle}</h3>
+            <p>{t.featuredDesc}</p>
+            <div className="tags">{['React 19', 'TypeScript', 'FFmpeg', 'Docker', 'Java'].map(tag => <span key={tag}>{tag}</span>)}</div>
+          </a>
+          <a className="project-card" href="https://pansearch.aiguyu.top" target="_blank" rel="noopener noreferrer">
+            <div className="eyebrow">{t.pansearchEyebrow}</div><h3>{t.pansearchTitle}</h3>
+            <p>{t.pansearchDesc}</p>
+            <div className="tags">{['Go', 'SQLite', 'Docker', 'PanSou'].map(tag => <span key={tag}>{tag}</span>)}</div>
+          </a>
+        </div>
       </section>
       <section className="chapter content-chapter" id="contact">
         <div className="eyebrow">{t.contactEyebrow}</div><h2>{t.contactTitle}</h2>

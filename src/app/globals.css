@@ -63,9 +63,12 @@ button.primary { background: #daeaff; color: #071426; font-weight: 700; }
 .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; max-width: 1050px; }
 .cards article, .project-card { padding: 24px; background: #ffffff08; border: 1px solid #ffffff22; border-radius: 14px; }
 .cards h3, .project-card h3 { font-size: 23px; font-weight: 700; margin: 0 0 8px; }
-.project-card { max-width: 900px; transition: border-color .2s; }
-.project-card:hover { border-color: #85b8ff; }
+#work { padding-bottom: 84px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 900px; width: 100%; }
+.project-card { display: flex; flex-direction: column; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.project-card:hover { border-color: #85b8ff; transform: translateY(-3px); box-shadow: 0 14px 34px #0007, 0 0 26px #6cb4ff22; }
 .project-card h3 { margin-top: 14px; }
+.project-card .tags { margin-top: auto; padding-top: 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { padding: 5px 12px; border: 1px solid #8cbaff40; border-radius: 20px; font-size: 12px; color: #afcfff; }
 footer { margin-top: 35px; color: #94a4bb; font-size: 13px; }

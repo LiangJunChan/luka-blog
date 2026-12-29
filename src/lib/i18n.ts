@@ -27,6 +27,9 @@ export interface Copy {
   featuredEyebrow: string
   featuredTitle: string
   featuredDesc: string
+  pansearchEyebrow: string
+  pansearchTitle: string
+  pansearchDesc: string
   contactEyebrow: string
   contactTitle: string
   contactIntro: string
@@ -72,6 +75,9 @@ export const translations: Record<Lang, Copy> = {
     featuredEyebrow: 'FEATURED PROJECT ↗',
     featuredTitle: 'AI Short Video Script Platform',
     featuredDesc: 'A lightweight AI-assisted platform for short video scripts, with video management, speech recognition, visual workflows, and multi-model switching.',
+    pansearchEyebrow: 'LIVE PROJECT ↗',
+    pansearchTitle: 'PanSearch',
+    pansearchDesc: 'A Go + SQLite workbench for searching shared cloud-drive resources, with keyword expansion, Baidu & Quark filters, public access codes, and one-click links.',
     contactEyebrow: '04 / JUMP GATE',
     contactTitle: 'Get in Touch',
     contactIntro: 'Step through the interstellar jump gate into the next chapter.',
@@ -115,6 +121,9 @@ export const translations: Record<Lang, Copy> = {
     featuredEyebrow: 'FEATURED PROJECT ↗',
     featuredTitle: 'AI 短视频脚本平台',
     featuredDesc: '轻量化 AI 短视频脚本辅助平台，支持视频管理、语音识别、可视化工作流与多模型切换。',
+    pansearchEyebrow: 'LIVE PROJECT ↗',
+    pansearchTitle: 'PanSearch',
+    pansearchDesc: 'Go + SQLite 驱动的网盘分享资源搜索工作台，支持关键词扩展、百度与夸克分类筛选、公开提取码展示与一键跳转。',
     contactEyebrow: '04 / JUMP GATE',
     contactTitle: '建立连接',
     contactIntro: '穿过星际跃迁门，连接下一段旅程。',
